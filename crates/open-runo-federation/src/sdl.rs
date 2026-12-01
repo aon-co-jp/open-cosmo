@@ -700,4 +700,24 @@ type Mutation {
         );
         assert!(parse_subgraph_model("union U = A | B\ntype A { id: ID }").has_abstract);
     }
+
+    #[test]
+    fn comments_and_extend_type_are_handled() {
+        let sdl = r#"
+            # top comment
+            type User @key(fields: "id") {
+              id: ID!  # trailing comment
+              # a commented-out field
+              name: String
+            }
+            extend type User {
+              email: String
+            }
+        "#;
+        let schema = parse_service_sdl("users-service", sdl).unwrap();
+        let user = &schema.types["User"];
+        assert!(user.contains("id") && user.contains("name") && user.contains("email"));
+        assert!(!user.contains("a"), "comment words must not become fields");
+        assert_eq!(user.len(), 3);
+    }
 }
