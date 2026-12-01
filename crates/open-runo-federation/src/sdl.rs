@@ -720,4 +720,23 @@ type Mutation {
         assert!(!user.contains("a"), "comment words must not become fields");
         assert_eq!(user.len(), 3);
     }
+
+    #[test]
+    fn v2_link_wins_over_v1_directives_and_field_arguments_are_skipped() {
+        let sdl = r#"
+            extend schema @link(url: "https://specs.apollo.dev/federation/v2.0", import: ["@key"])
+            type Query {
+              user(id: ID!, withPosts: Boolean = false): User
+            }
+            type User @key(fields: "id") {
+              id: ID!
+            }
+        "#;
+        assert_eq!(detect_federation_version(sdl), FederationVersion::V2);
+        let schema = parse_service_sdl("users-service", sdl).unwrap();
+        let query = &schema.types["Query"];
+        assert!(query.contains("user"));
+        assert!(!query.contains("withPosts") && !query.contains("id"));
+        assert_eq!(query.len(), 1);
+    }
 }
