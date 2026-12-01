@@ -1277,3 +1277,7 @@ Status: a GraphQL Federation gateway (fully free OSS that includes Cosmo's paid-
 
 **jsonschema 0.64(2026-12-01)**: 0.63→0.64、cargo check成功。appserver系9テストはダミーサーバー未ビルドで失敗(CIは先にビルド、既知)。tao・tray-iconは未了。
 **English**: jsonschema 0.64 bump; cargo check passes. 9 appserver tests fail locally because the dummy servers are not prebuilt (CI builds them first; known). tao and tray-icon remain open.
+
+## 2026-12-02 tao 0.38・tray-icon 0.27(apps/desktop-tray)
+**日本語**: tao 0.37→0.38、tray-icon 0.26→0.27 に更新。破壊的変更は `MenuEvent::set_event_handler` の引数が `Arc<dyn Fn + Send + Sync>` になった点のみ(`Arc::new` で包んで対応)。Windows の cargo で build・test(テスト0件)成功、clippy は既存の警告のみ。トレイの実表示・通知の試験は方針により未実施(未確認)。
+**English**: Bumped tao 0.37 to 0.38 and tray-icon 0.26 to 0.27. The only breaking change hit: `MenuEvent::set_event_handler` now takes `Arc<dyn Fn + Send + Sync>` (wrapped in `Arc::new`). Build and test pass with Windows cargo (0 tests); clippy shows only existing warnings. Real tray display and notifications were not tested (by policy), so unverified.
