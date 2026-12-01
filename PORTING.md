@@ -1274,3 +1274,6 @@ Status: a GraphQL Federation gateway (fully free OSS that includes Cosmo's paid-
 ## 2026-12-01 url 2.5.9(RUSTSEC-2026-0592)
 **日本語**: Cargo.lock の url を 2.5.8→2.5.9 へ更新、cargo check 成功。jsonschema 0.64・tao 0.38・tray-icon 0.27 の大型更新は未了。
 **English**: Bumped url 2.5.8 to 2.5.9 in Cargo.lock (RUSTSEC-2026-0592); cargo check passes. Major bumps (jsonschema 0.64, tao 0.38, tray-icon 0.27) remain open.
+
+**jsonschema 0.64(2026-12-01)**: 0.63→0.64、cargo check成功。appserver系9テストはダミーサーバー未ビルドで失敗(CIは先にビルド、既知)。tao・tray-iconは未了。
+**English**: jsonschema 0.64 bump; cargo check passes. 9 appserver tests fail locally because the dummy servers are not prebuilt (CI builds them first; known). tao and tray-icon remain open.
