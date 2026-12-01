@@ -85,9 +85,9 @@ fn main() {
         let _ = proxy.send_event(TrayUserEvent::Tray(event));
     }));
     let proxy = event_loop.create_proxy();
-    MenuEvent::set_event_handler(Some(move |event| {
+    MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |event| {
         let _ = proxy.send_event(TrayUserEvent::Menu(event));
-    }));
+    })));
 
     let menu = Menu::new();
     let open_item = MenuItem::new("Open open-runo", true, None);
