@@ -5,18 +5,18 @@ Japanese and English are always the newest. Other languages are not translated e
 
 ## CLAUDE.md
 
-- 日本語 / ja: 2026-11-27 (latest)
-- English / en: 2026-11-25 (older than 2026-11-27)
-- 简体中文 / zh-Hans: 2026-11-21 (older than 2026-11-27)
-- 繁體中文 / zh-Hant: 2026-11-21 (older than 2026-11-27)
-- 한국어 / ko: 2026-11-21 (older than 2026-11-27)
-- Deutsch / de: 2026-11-21 (older than 2026-11-27)
-- Français / fr: 2026-11-21 (older than 2026-11-27)
-- Español / es: 2026-11-21 (older than 2026-11-27)
-- Português / pt: 2026-11-21 (older than 2026-11-27)
-- Русский / ru: 2026-11-21 (older than 2026-11-27)
-- العربية / ar: 2026-11-21 (older than 2026-11-27)
-- فارسی / fa: 2026-11-21 (older than 2026-11-27)
+- 日本語 / ja: 2026-12-01 (latest)
+- English / en: 2026-11-25 (older than 2026-12-01)
+- 简体中文 / zh-Hans: 2026-11-21 (older than 2026-12-01)
+- 繁體中文 / zh-Hant: 2026-11-21 (older than 2026-12-01)
+- 한국어 / ko: 2026-11-21 (older than 2026-12-01)
+- Deutsch / de: 2026-11-21 (older than 2026-12-01)
+- Français / fr: 2026-11-21 (older than 2026-12-01)
+- Español / es: 2026-11-21 (older than 2026-12-01)
+- Português / pt: 2026-11-21 (older than 2026-12-01)
+- Русский / ru: 2026-11-21 (older than 2026-12-01)
+- العربية / ar: 2026-11-21 (older than 2026-12-01)
+- فارسی / fa: 2026-11-21 (older than 2026-12-01)
 
 ## POLICY.md
 
