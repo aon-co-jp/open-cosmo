@@ -739,4 +739,21 @@ type Mutation {
         assert!(!query.contains("withPosts") && !query.contains("id"));
         assert_eq!(query.len(), 1);
     }
+
+    #[test]
+    fn input_enum_scalar_blocks_add_no_types_but_interfaces_do() {
+        let sdl = r#"
+            scalar Date
+            enum Role { ADMIN USER }
+            input NewUser { name: String }
+            interface Node { id: ID! }
+            type User implements Node { id: ID! name: String }
+        "#;
+        let schema = parse_service_sdl("s", sdl).unwrap();
+        assert!(!schema.types.contains_key("Role"));
+        assert!(!schema.types.contains_key("NewUser"));
+        assert!(!schema.types.contains_key("Date"));
+        assert!(schema.types["Node"].contains("id"));
+        assert!(schema.types["User"].contains("name"));
+    }
 }
