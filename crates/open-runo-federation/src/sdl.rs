@@ -756,4 +756,18 @@ type Mutation {
         assert!(schema.types["Node"].contains("id"));
         assert!(schema.types["User"].contains("name"));
     }
+
+    #[test]
+    fn braces_inside_directive_strings_do_not_break_blocks() {
+        let sdl = r#"
+            type User @key(fields: "id") @tag(name: "a}b{c") {
+              id: ID!
+              name: String @deprecated(reason: "use {fullName}")
+            }
+            type Post { title: String }
+        "#;
+        let schema = parse_service_sdl("s", sdl).unwrap();
+        assert_eq!(schema.types["User"].len(), 2);
+        assert!(schema.types["Post"].contains("title"));
+    }
 }
