@@ -770,4 +770,20 @@ type Mutation {
         assert_eq!(schema.types["User"].len(), 2);
         assert!(schema.types["Post"].contains("title"));
     }
+
+    #[test]
+    fn multiple_keys_implements_list_and_list_default_arguments() {
+        let sdl = r#"
+            type Product implements Node & Entity @key(fields: "id") @key(fields: "sku") {
+              id: ID!
+              sku: String!
+              related(first: Int = 3, tags: [String!] = ["a", "b"]): [Product!]!
+            }
+        "#;
+        let schema = parse_service_sdl("s", sdl).unwrap();
+        let fields = &schema.types["Product"];
+        assert_eq!(fields.len(), 3);
+        assert!(fields.contains("related"));
+        assert!(!fields.contains("first") && !fields.contains("tags"));
+    }
 }
