@@ -786,4 +786,21 @@ type Mutation {
         assert!(fields.contains("related"));
         assert!(!fields.contains("first") && !fields.contains("tags"));
     }
+
+    #[test]
+    fn repeated_extend_type_blocks_merge_and_multiple_types_stay_separate() {
+        let sdl = r#"
+            type Query { me: User }
+            type User @key(fields: "id") { id: ID! }
+            extend type User { name: String }
+            extend type User @key(fields: "id") { email: String }
+            type Post { id: ID! }
+        "#;
+        let schema = parse_service_sdl("s", sdl).unwrap();
+        let user = &schema.types["User"];
+        assert_eq!(user.len(), 3);
+        assert!(user.contains("id") && user.contains("name") && user.contains("email"));
+        assert_eq!(schema.types["Post"].len(), 1);
+        assert_eq!(schema.types.len(), 3);
+    }
 }
