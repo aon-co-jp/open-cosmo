@@ -433,8 +433,7 @@ fn resolve_filename_file_descriptor(filename: &str, admin: bool) -> Option<Vec<B
     if filename == HEALTH_PROTO_FILENAME {
         Some(vec![build_health_file_descriptor_proto()])
     } else if admin
-        && (filename == "open_runo/admin/admin.proto"
-            || filename == "google/protobuf/struct.proto")
+        && (filename == "open_runo/admin/admin.proto" || filename == "google/protobuf/struct.proto")
     {
         admin_descriptor_files(filename)
     } else {

@@ -653,10 +653,7 @@ mod tests {
 
     #[test]
     fn method_of_parses_only_the_admin_service() {
-        assert_eq!(
-            method_of("/open_runo.admin.Admin/DbList"),
-            Some("DbList")
-        );
+        assert_eq!(method_of("/open_runo.admin.Admin/DbList"), Some("DbList"));
         assert_eq!(method_of("/open_runo.admin.Admin/"), None);
         assert_eq!(method_of("/grpc.health.v1.Health/Check"), None);
         assert_eq!(method_of("/open_runo.admin.Admin/a/b"), None);
@@ -971,7 +968,9 @@ mod tests {
         );
         let (addr, _h) = serve(app, "127.0.0.1:0".parse().unwrap()).await.unwrap();
         let old = reqwest::Client::new()
-            .post(format!("http://{addr}/open_runo.admin.v1.Admin/SelfIssueKey"))
+            .post(format!(
+                "http://{addr}/open_runo.admin.v1.Admin/SelfIssueKey"
+            ))
             .header("content-type", "application/grpc-web+proto")
             .body(open_runo_proto::encode_frame(&[]))
             .send()
@@ -1732,9 +1731,7 @@ type Mutation {
         let (addr, _h) = serve(app, "127.0.0.1:0".parse().unwrap()).await.unwrap();
         // HTTP/1.1: curl相当のConnect JSON。
         let r = reqwest::Client::new()
-            .post(format!(
-                "http://{addr}/open_runo.admin.Admin/SelfIssueKey"
-            ))
+            .post(format!("http://{addr}/open_runo.admin.Admin/SelfIssueKey"))
             .header("content-type", "application/json")
             .body("{}")
             .send()
