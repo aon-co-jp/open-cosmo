@@ -1186,3 +1186,7 @@ Situação: um gateway de GraphQL Federation (código aberto totalmente gratuito
 ## 2026-12-04 依存の更新(version-control 通知) / Dependency updates (version-control notice)
 **日本語**: tray-icon 0.27→0.28(コード変更なし)。実測(Windows): `apps/desktop-tray` はビルド成功。トレイの実際の表示と Linux/macOS は未確認。
 **English**: tray-icon 0.27→0.28 (no code change). Verified on Windows: `apps/desktop-tray` builds. The tray UI and Linux/macOS were not checked.
+
+## 2026-12-04 CI の整形チェックを修正 / Fixed the CI format check
+**日本語**: CI(`quality-gate`)は `cargo fmt --check` で失敗し続けていた。該当クレートだけを整形した(動作の変更なし)。実測(Windows、CI と同じ Rust 1.100): clippy(`-D warnings`)と `cargo test --workspace` が成功。
+**English**: The CI (`quality-gate`) had been failing at `cargo fmt --check`. Only the affected crates were reformatted (no behaviour change). Verified on Windows with the CI's Rust 1.100: clippy (`-D warnings`) and `cargo test --workspace` pass.
