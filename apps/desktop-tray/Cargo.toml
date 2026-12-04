@@ -14,7 +14,7 @@ name = "open-runo-tray"
 path = "src/main.rs"
 
 [dependencies]
-tray-icon = "0.27"
+tray-icon = "0.28"
 tao = "0.38"
 notify-rust = "4"
 
