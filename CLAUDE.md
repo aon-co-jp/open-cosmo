@@ -2617,3 +2617,7 @@ Status: a GraphQL Federation gateway (fully free OSS that includes Cosmo's paid-
 ## 2026-12-03 追記: 複数の extend type の統合の試験(自動の小さな保守) / Repeated `extend type` merge test (small automated maintenance)
 - **日本語**: `open-runo-federation` の SDL パーサーに、同じ型への `extend type` が複数あっても1つの型へ統合され、別の型とは混ざらないことの試験を足しました(動作変更なし。`cargo test -p open-runo-federation` 25件成功)。未了: Mac・iPhone の実機確認(実機なし)。日本語と英語のみ書き、ほかの言語の訳は作っていません(ネイティブ確認前の扱いのまま)。
 - **English**: I added a test to the SDL parser in `open-runo-federation`: several `extend type` blocks for one type merge into a single type and never leak into another. No behavior changed. `cargo test -p open-runo-federation`: 25 pass. Still open: real-device checks on Mac and iPhone (no devices). Only Japanese and English were written; no other translations were produced (they remain not native-checked).
+
+## 2026-12-04 依存の更新(version-control 通知) / Dependency updates (version-control notice)
+**日本語**: tray-icon 0.27→0.28(コード変更なし)。実測(Windows): `apps/desktop-tray` はビルド成功。トレイの実際の表示と Linux/macOS は未確認。
+**English**: tray-icon 0.27→0.28 (no code change). Verified on Windows: `apps/desktop-tray` builds. The tray UI and Linux/macOS were not checked.

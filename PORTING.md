@@ -1285,3 +1285,7 @@ Status: a GraphQL Federation gateway (fully free OSS that includes Cosmo's paid-
 ## 2026-12-02 SDL パーサーの試験追加 / SDL parser test added
 - 日本語: 複数 `@key`・`implements A & B`・リスト既定値引数の試験を追加(動作変更なし、24件成功)。
 - English: Added a test for multiple `@key`s, `implements A & B` and list-default arguments (no behavior change, 24 pass). AI-translated and AI-reviewed for native fluency; not yet checked by a human native speaker.
+
+## 2026-12-04 依存の更新(version-control 通知) / Dependency updates (version-control notice)
+**日本語**: tray-icon 0.27→0.28(コード変更なし)。実測(Windows): `apps/desktop-tray` はビルド成功。トレイの実際の表示と Linux/macOS は未確認。
+**English**: tray-icon 0.27→0.28 (no code change). Verified on Windows: `apps/desktop-tray` builds. The tray UI and Linux/macOS were not checked.
