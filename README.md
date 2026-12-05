@@ -1188,3 +1188,9 @@ Situação: um gateway de GraphQL Federation (código aberto totalmente gratuito
 ## 2026-12-04 CI の整形チェックを修正 / Fixed the CI format check
 **日本語**: CI(`quality-gate`)は `cargo fmt --check` で失敗し続けていた。該当クレートだけを整形した(動作の変更なし)。実測(Windows、CI と同じ Rust 1.100): clippy(`-D warnings`)と `cargo test --workspace` が成功。
 **English**: The CI (`quality-gate`) had been failing at `cargo fmt --check`. Only the affected crates were reformatted (no behaviour change). Verified on Windows with the CI's Rust 1.100: clippy (`-D warnings`) and `cargo test --workspace` pass.
+
+## 2026-12-05 Windows インストーラー / Windows installer
+
+**日本語**: 最新リリースに Windows 用 `.exe` インストーラー(x64、未署名)と SHA-256 を添付し、一時フォルダーへのインストールとアンインストールを確認しました。今後のタグはリリースの CI が作ります(ARM64 版は CI のビルドのみ確認)。同じ AppId(製品識別子)を保つので、新しい版を入れると旧版はその場で置き換わります。
+
+**English**: A Windows `.exe` installer (x64, unsigned) with SHA-256 is attached to the latest release; install and uninstall into a temporary folder were verified. Future tags build it in the release CI (ARM64 was only build-checked). The AppId (product id) is stable, so installing a newer version replaces the old one in place.
