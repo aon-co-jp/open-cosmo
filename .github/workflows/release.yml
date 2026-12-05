@@ -80,6 +80,17 @@ jobs:
         with:
           name: open-runo-router-windows-x86_64
           path: open-runo-router-windows-x86_64.zip
+      - name: Build Windows installer (.exe, Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" "/DSrcDir=$PWD\dist" "/O$PWD\installer-out" "/Fopen-runo-router-windows-x86_64-setup" "installer\windows\open-cosmo-router.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-runo-router-windows-x86_64-setup
+          path: installer-out/open-runo-router-windows-x86_64-setup.exe
 
 
   build-windows-arm64:
@@ -104,6 +115,17 @@ jobs:
         with:
           name: open-runo-router-windows-aarch64
           path: open-runo-router-windows-aarch64.zip
+      - name: Build Windows installer (.exe, Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" "/DSrcDir=$PWD\dist" /DIsArm64 "/O$PWD\installer-out" "/Fopen-runo-router-windows-aarch64-setup" "installer\windows\open-cosmo-router.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-runo-router-windows-aarch64-setup
+          path: installer-out/open-runo-router-windows-aarch64-setup.exe
 
   release:
     name: GitHub Releaseへ添付
@@ -118,3 +140,5 @@ jobs:
             open-runo-router-x86_64-unknown-linux-gnu/open-runo-router-x86_64-unknown-linux-gnu.tar.gz
             open-runo-router-aarch64-unknown-linux-gnu/open-runo-router-aarch64-unknown-linux-gnu.tar.gz
             open-runo-router-windows-x86_64/open-runo-router-windows-x86_64.zip
+            open-runo-router-windows-x86_64-setup/open-runo-router-windows-x86_64-setup.exe
+            open-runo-router-windows-aarch64-setup/open-runo-router-windows-aarch64-setup.exe
