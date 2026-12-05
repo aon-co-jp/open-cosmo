@@ -2,6 +2,12 @@
 
 Version / 版: `v0.1.0` (2026-07-23) - https://github.com/aon-co-jp/open-cosmo/releases/tag/v0.1.0
 
+## Windows
+
+| File | Size | SHA-256 |
+|---|---|---|
+| [open-runo-router-windows-x86_64-setup.exe](https://github.com/aon-co-jp/open-cosmo/releases/download/v0.1.0/open-runo-router-windows-x86_64-setup.exe) | 4.3 MB | a07ddd9cf4dc3759975fca7e2e2805aa2004db8a85d4d40c627039f0f714cb85 |
+
 ## Linux
 
 | File | Size | SHA-256 |
