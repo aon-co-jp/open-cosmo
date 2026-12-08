@@ -239,9 +239,9 @@ fn json_to_proto(info: &MethodInfo, body: &[u8]) -> Result<Vec<u8>, Status> {
         ));
     };
     let text: &[u8] = if body.is_empty() { b"{}" } else { body };
-    // 先に RS-JSON の安全モード(SIMD 版 `parse_secure_sonic`)で検査する(上限: 8 MiB・深さ64、重複キーは拒否)。
+    // 先に RJSON の安全モード(SIMD 版 `parse_secure_sonic`)で検査する(上限: 8 MiB・深さ64、重複キーは拒否)。
     {
-        let limits = rust_json::Limits {
+        let limits = rjson::Limits {
             max_bytes: 8 * 1024 * 1024,
             max_depth: 64,
             reject_duplicate_keys: true,
@@ -252,7 +252,7 @@ fn json_to_proto(info: &MethodInfo, body: &[u8]) -> Result<Vec<u8>, Status> {
                 "bad JSON request: body is not valid UTF-8",
             )
         })?;
-        rust_json::parse_secure_sonic(s, &limits)
+        rjson::parse_secure_sonic(s, &limits)
             .map_err(|e| Status::new(code::INVALID_ARGUMENT, format!("bad JSON request: {e}")))?;
     }
     let mut de = serde_json::Deserializer::from_slice(text);

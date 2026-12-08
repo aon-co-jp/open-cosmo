@@ -122,7 +122,7 @@ pub trait DbBackend: Send + Sync + std::fmt::Debug {
     /// the path language) out of `(table, key)`'s value, instead of the
     /// whole document — the network-bandwidth-savings benefit from the
     /// original RustJSON proposal. Only backends that store values as
-    /// well-formed JSON/RustJSON can honor this (`RustJsonBackend`); every
+    /// well-formed JSON/RustJSON can honor this (`RJsonBackend`); every
     /// other backend keeps the default, which reports the operation as
     /// unsupported rather than attempting to string-search a value that
     /// might not even be JSON.
@@ -218,7 +218,7 @@ pub mod rustjson_backend {
     //! sessions rather than being built in one. This module exists to
     //! prove the write-time-validation benefit end-to-end with a real,
     //! tested parser, and to give `open-runo-db` a concrete extension
-    //! point (`DbBackend`) that a future persistent `RustJsonDbBackend`
+    //! point (`DbBackend`) that a future persistent `RJsonDbBackend`
     //! (backed by its own storage engine, or by extending `aruaru-db`)
     //! can slot into without changing any call site above this trait.
     use super::{AppError, DbBackend, Record, Result};
@@ -227,18 +227,18 @@ pub mod rustjson_backend {
     use std::sync::Mutex;
 
     #[derive(Debug, Default)]
-    pub struct RustJsonBackend {
+    pub struct RJsonBackend {
         store: Mutex<HashMap<(String, String), String>>,
     }
 
-    impl RustJsonBackend {
+    impl RJsonBackend {
         pub fn new() -> Self {
             Self::default()
         }
     }
 
     #[async_trait]
-    impl DbBackend for RustJsonBackend {
+    impl DbBackend for RJsonBackend {
         fn backend_name(&self) -> &'static str {
             "rustjson"
         }
@@ -301,7 +301,7 @@ pub mod rustjson_backend {
 
         #[tokio::test]
         async fn put_normalizes_lenient_rustjson_to_canonical_strict_json() {
-            let backend = RustJsonBackend::new();
+            let backend = RJsonBackend::new();
             // Trailing comma + comment + unquoted key + single-quoted
             // string -- all four RustJSON extensions in one write.
             let lenient = "{ /* item */ name: 'sword', qty: 3, }";
@@ -322,7 +322,7 @@ pub mod rustjson_backend {
 
         #[tokio::test]
         async fn put_rejects_genuinely_malformed_input() {
-            let backend = RustJsonBackend::new();
+            let backend = RJsonBackend::new();
             let result = backend
                 .put("items", "broken", "{ this is not json at all")
                 .await;
@@ -334,7 +334,7 @@ pub mod rustjson_backend {
 
         #[tokio::test]
         async fn strict_json_is_accepted_unchanged_since_rustjson_is_a_superset() {
-            let backend = RustJsonBackend::new();
+            let backend = RJsonBackend::new();
             backend
                 .put("items", "shield", r#"{"name":"shield","qty":1}"#)
                 .await
@@ -346,7 +346,7 @@ pub mod rustjson_backend {
 
         #[tokio::test]
         async fn list_and_delete_behave_like_every_other_backend() {
-            let backend = RustJsonBackend::new();
+            let backend = RJsonBackend::new();
             backend.put("items", "a", "{x: 1}").await.unwrap();
             backend.put("items", "b", "{x: 2}").await.unwrap();
             backend.put("other", "c", "{x: 3}").await.unwrap();

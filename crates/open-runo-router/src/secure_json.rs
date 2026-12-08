@@ -1,14 +1,14 @@
-//! 外から来る JSON を読む共通の入口(方針: RS-JSON の安全モード + SIMD の sonic-rs)。
+//! 外から来る JSON を読む共通の入口(方針: RJSON の安全モード + SIMD の sonic-rs)。
 //!
-//! 先に `rust_json::parse_secure_sonic` で「サイズ・深さの上限と重複キーの拒否」を検査してから、
+//! 先に `rjson::parse_secure_sonic` で「サイズ・深さの上限と重複キーの拒否」を検査してから、
 //! 型へ読む(`sonic_rs`)。HTTP 本文・WebSocket メッセージ・リモートのサブグラフの応答など、
 //! 信頼できない入力はここを通す。自分で書いた設定やローカルのファイルは `sonic_rs::from_str` でよい。
 
 use serde::de::DeserializeOwned;
 
 /// 既定の上限: 16 MiB・深さ64・重複キーは拒否。本文の大きさそのものは別途 `body_limit` でも制限される。
-pub fn limits() -> rust_json::Limits {
-    rust_json::Limits {
+pub fn limits() -> rjson::Limits {
+    rjson::Limits {
         max_bytes: 16 * 1024 * 1024,
         max_depth: 64,
         reject_duplicate_keys: true,
@@ -17,7 +17,7 @@ pub fn limits() -> rust_json::Limits {
 
 /// 上限と重複キーを検査する(値は捨てる)。
 pub fn validate(text: &str) -> Result<(), String> {
-    rust_json::parse_secure_sonic(text, &limits())
+    rjson::parse_secure_sonic(text, &limits())
         .map(|_| ())
         .map_err(|e| e.to_string())
 }

@@ -44,12 +44,12 @@ WebSocketフレーミング・multipartパース・gRPCのProtocol Buffers
 ## 実装(Phase 1、2026-07-14)
 
 - `crates/open-runo-rustjson`: パーサー+シリアライザ本体。
-  `parse(&str) -> Result<serde_json::Value, RustJsonError>`・
+  `parse(&str) -> Result<serde_json::Value, RJsonError>`・
   `to_string(&Value) -> String`(常に厳密な JSON を出力——RustJSON の
   緩さは入力側のみの利便性で、保存・送信される正規形は常に曖昧さの
   無い標準 JSON)。17件のユニットテストで4拡張すべて+エラーケース
   (未終端文字列・未終端コメント・不正キー等)を検証済み。
-- `crates/open-runo-db`(`rustjson` feature): `RustJsonBackend`——
+- `crates/open-runo-db`(`rustjson` feature): `RJsonBackend`——
   `DbBackend` trait実装。`put`時に`open_runo_rustjson::parse`で検証し、
   失敗した値は書き込み拒否(**DB層での自動バリデーション**という
   ご提案の1つ目のメリットを実証)。保存されるのは常に正規化済みの
@@ -67,7 +67,7 @@ WebSocketフレーミング・multipartパース・gRPCのProtocol Buffers
   等)ですべて検証済み(`open-runo-rustjson`は17→25テストに)。
 - `DbBackend` traitに`get_field(table, key, path) -> Result<Option<String>>`
   のデフォルト実装(未対応→`AppError::Validation`)を追加。
-- **未完了(次回セッションの最初のタスク)**: `RustJsonBackend`側での
+- **未完了(次回セッションの最初のタスク)**: `RJsonBackend`側での
   `get_field`の実装(保存済みJSONを`extract_path`で部分抽出して返す)、
   および`open-runo-router`側の対応するREST エンドポイント
   (例: `GET /api/db/:table/:key/field?path=stats.damage`)の配線。
@@ -86,13 +86,13 @@ WebSocketフレーミング・multipartパース・gRPCのProtocol Buffers
   これらは`aruaru-db`(複数クレート・複数開発パスにわたって構築)に
   匹敵する規模の開発が必要であり、1パスでは実装していません。
 
-`RustJsonBackend`は`DbBackend` traitを実装しているため、将来的に
+`RJsonBackend`は`DbBackend` traitを実装しているため、将来的に
 永続化・分散化されたRustJSON専用エンジンに差し替える際も、呼び出し側
 (ハンドラ等)のコード変更は不要な設計になっています。
 
 ## デメリットへの対応方針(ご指摘の4点)
 
-1. **独自パース処理の限界(RDBへの正規化の難しさ)**: `RustJsonBackend`は
+1. **独自パース処理の限界(RDBへの正規化の難しさ)**: `RJsonBackend`は
    RDBではなくKVストア形状(`(table,key)→value`)のため、正規化の
    問題自体が今のところ発生しません。将来的なテーブル横断クエリ・
    結合が必要になった時点で再検討。
