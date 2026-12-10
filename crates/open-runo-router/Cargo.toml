@@ -54,7 +54,7 @@ chrono = { workspace = true }
 uuid = { workspace = true }
 async-trait = { workspace = true }
 futures = { workspace = true }
-jsonschema = { workspace = true }
+rstd-jsonschema = { workspace = true }
 once_cell = { workspace = true }
 hyper = { version = "1.10", features = ["full"] }
 hyper-util = { version = "0.1", features = ["full"] }
