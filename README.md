@@ -1200,3 +1200,7 @@ Situação: um gateway de GraphQL Federation (código aberto totalmente gratuito
 ## 2026-12-09 依存更新 / Dependency update
 **日本語**: url 2.5.9・serde_json 1.0.157・cookie 0.18.3(該当するもの)へ lock を更新(RUSTSEC-2026-0592/0649/0650/0659/0594)。cargo check 成功。本番の入れ替えは未実施。
 **English**: Updated lockfiles to url 2.5.9, serde_json 1.0.157 and cookie 0.18.3 where present. cargo check passes. No production swap yet.
+
+## 2026-12-10 jsonschema 0.65
+- 日本語: jsonschema を 0.65 に更新。WSL で `cargo check --workspace` 成功。本番の入れ替えなし。
+- English: jsonschema updated to 0.65; `cargo check --workspace` passes in WSL. No production swap.
