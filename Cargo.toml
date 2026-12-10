@@ -48,8 +48,8 @@ indexmap = "2"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sqlx = { version = "0.9", features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "chrono", "uuid"] }
-anyhow = "1.0"
-thiserror = "2.0"
+anyhow = { package = "rstd-anyhow", git = "https://github.com/aon-co-jp/RStd" }  # rstd (1.0)
+thiserror = { package = "rstd-thiserror", git = "https://github.com/aon-co-jp/RStd" }  # rstd (2.0)
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 uuid = { version = "1.0", features = ["v4", "serde"] }

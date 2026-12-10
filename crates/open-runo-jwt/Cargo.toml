@@ -13,6 +13,6 @@ workspace = true
 
 [dependencies]
 ring = "0.17"
-base64 = "0.23"
+base64 = { package = "rstd-base64", git = "https://github.com/aon-co-jp/RStd" }  # rstd (0.23)
 serde = { workspace = true }
 serde_json = { workspace = true }

@@ -4365,7 +4365,7 @@ dependencies = [
 [[package]]
 name = "rjson"
 version = "0.1.0"
-source = "git+https://github.com/aon-co-jp/RJSON#f7cfc622b1b84df770b32fe5c1e0f1cdda3a39f6"
+source = "git+https://github.com/aon-co-jp/RJSON#de6ec9684349c45f1ab743f0217046f842f16b85"
 dependencies = [
  "serde",
  "serde_json",
@@ -4494,7 +4494,7 @@ dependencies = [
 [[package]]
 name = "rstd-jsonschema"
 version = "0.1.0"
-source = "git+https://github.com/aon-co-jp/RStd#ae3ef42fe7a530ec378d68b606f809bb0c6df594"
+source = "git+https://github.com/aon-co-jp/RStd#bb748fe4cae9a75ca66825cbed4669256011559e"
 dependencies = [
  "rjson",
 ]
