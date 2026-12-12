@@ -3067,10 +3067,10 @@ dependencies = [
 name = "open-runo-cli"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "clap",
  "open-runo-api-types",
  "open-runo-proto",
+ "rstd-anyhow",
  "serde",
  "serde_json",
  "tokio",
@@ -3080,7 +3080,7 @@ dependencies = [
 name = "open-runo-connect-core"
 version = "0.1.0"
 dependencies = [
- "base64 0.23.1",
+ "rstd-base64",
  "serde_json",
 ]
 
@@ -3108,9 +3108,9 @@ dependencies = [
 name = "open-runo-core"
 version = "0.1.0"
 dependencies = [
- "anyhow",
+ "rstd-anyhow",
+ "rstd-thiserror",
  "serde",
- "thiserror",
 ]
 
 [[package]]
@@ -3147,8 +3147,8 @@ dependencies = [
 name = "open-runo-federation"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "open-runo-core",
+ "rstd-anyhow",
  "serde",
 ]
 
@@ -3202,8 +3202,8 @@ dependencies = [
 name = "open-runo-jwt"
 version = "0.1.0"
 dependencies = [
- "base64 0.23.1",
  "ring",
+ "rstd-base64",
  "serde",
  "serde_json",
 ]
@@ -3273,9 +3273,7 @@ dependencies = [
 name = "open-runo-router"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "async-trait",
- "base64 0.23.1",
  "bytes",
  "chrono",
  "flate2",
@@ -3310,6 +3308,8 @@ dependencies = [
  "reqwest",
  "ring",
  "rjson",
+ "rstd-anyhow",
+ "rstd-base64",
  "rstd-jsonschema",
  "rustls",
  "rustls-pemfile",
@@ -3330,8 +3330,8 @@ dependencies = [
 name = "open-runo-rustjson"
 version = "0.1.0"
 dependencies = [
+ "rstd-thiserror",
  "serde_json",
- "thiserror",
 ]
 
 [[package]]
@@ -4155,9 +4155,9 @@ dependencies = [
 
 [[package]]
 name = "rcgen"
-version = "0.14.10"
+version = "0.14.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8774e05a7d0de114588e6a28fe7e71694b82614ed569d86d8b389dfbc98b8ad8"
+checksum = "583c44c2a24fa99b42f798a62fb22a13ec819d1d381d58a424453ebfda8e724e"
 dependencies = [
  "pem",
  "ring",
@@ -4492,12 +4492,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "rstd-anyhow"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RStd#662c4d6c7cc8f59d1d2e2dba7f6279934f9d926e"
+
+[[package]]
+name = "rstd-base64"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RStd#662c4d6c7cc8f59d1d2e2dba7f6279934f9d926e"
+
+[[package]]
 name = "rstd-jsonschema"
 version = "0.1.0"
-source = "git+https://github.com/aon-co-jp/RStd#bb748fe4cae9a75ca66825cbed4669256011559e"
+source = "git+https://github.com/aon-co-jp/RStd#662c4d6c7cc8f59d1d2e2dba7f6279934f9d926e"
 dependencies = [
  "rjson",
 ]
+
+[[package]]
+name = "rstd-thiserror"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RStd#662c4d6c7cc8f59d1d2e2dba7f6279934f9d926e"
 
 [[package]]
 name = "rust_decimal"
