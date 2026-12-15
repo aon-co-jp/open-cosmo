@@ -12,6 +12,7 @@ description = "open-runo Persisted Queries / Trusted Documents: Cosmo paid-tier 
 workspace = true
 
 [dependencies]
+rgraphql = { path = "../rgraphql" }
 sonic-rs = "0.5"
 open-runo-core = { workspace = true }
 open-runo-db   = { workspace = true }
@@ -22,4 +23,5 @@ sha2          = { workspace = true }
 hex           = { workspace = true }
 
 [dev-dependencies]
+async-graphql-parser = "7.0"
 tokio = { workspace = true }

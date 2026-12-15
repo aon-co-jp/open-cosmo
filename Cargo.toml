@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/rgraphql",
     "crates/open-runo-ai-routing",
     "crates/open-runo-api-types",
     "crates/open-runo-appserver",

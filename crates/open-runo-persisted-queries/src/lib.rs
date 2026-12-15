@@ -16,6 +16,7 @@
 use chrono::{DateTime, Utc};
 use open_runo_core::{AppError, Result};
 use open_runo_db::DbBackend;
+pub use rgraphql::{RGraphQL, RGraphQLError};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::sync::Arc;
@@ -78,6 +79,8 @@ impl PersistedQueryStore {
         if document.is_empty() {
             return Err(AppError::Validation("document must not be empty".into()));
         }
+        // Registration and APQ must pass the same preflight before any write.
+        RGraphQL::check(document).map_err(|e| AppError::Validation(e.to_string()))?;
         let record = PersistedQuery {
             hash: hash_document(document),
             document: document.to_string(),
@@ -158,6 +161,36 @@ mod tests {
 
     fn store(mode: EnforcementMode) -> PersistedQueryStore {
         PersistedQueryStore::new(Arc::new(InMemoryBackend::new()), mode)
+    }
+
+    #[test]
+    fn rgraphql_is_available() {
+        assert!(RGraphQL::check(DOC).is_ok());
+    }
+
+    #[tokio::test]
+    async fn rejects_bad_documents_without_writing() {
+        let s = store(EnforcementMode::Allow);
+        for bad in ["{", "query A { a } query A { b }", "{ item(id: $missing) }"] {
+            let hash = hash_document(bad);
+            assert!(s.register(bad).await.is_err());
+            assert!(s.resolve(Some(&hash), Some(bad)).await.is_err());
+            assert!(s.get(&hash).await.unwrap().is_none());
+        }
+    }
+
+    #[tokio::test]
+    async fn rgraphql_preserves_trusted_document_hashes() {
+        let s = store(EnforcementMode::Enforce);
+        for source in [
+            "query User($id: ID!) { user(id: $id) { ...Info } } fragment Info on User { name }",
+            "mutation Save { save }",
+            "subscription Watch { changed }",
+        ] {
+            let saved = s.register(&format!("  {source}  ")).await.unwrap();
+            assert_eq!(saved.hash, hash_document(source));
+            assert_eq!(s.resolve(Some(&saved.hash), None).await.unwrap(), source);
+        }
     }
 
     #[test]
