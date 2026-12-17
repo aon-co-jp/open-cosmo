@@ -6,21 +6,10 @@ Implemented in [`crates/open-runo-db`](../crates/open-runo-db).
 
 ---
 
-## なぜ DUAL DATABASE か
+## aruaru-db + MongoDB
 
-| | PostgreSQL | aruaru-db |
-|---|---|---|
-| **種別** | 汎用 OLTP リレーショナル DB | Pure Rust 製 Git-on-SQL 分散 DB |
-| **接続** | `postgres://…:5432` | `postgres://…:5433`（pgwire 互換）|
-| **強み** | 高い実績・エコシステム・ACID | データをコミット履歴で管理・時系列クエリ・列指向分析 |
-| **弱み** | 変更履歴を自分で実装する必要がある | まだ開発中（v0.5.x）|
-| **用途** | セッション・APIキー・OLTP hot-path | スキーマ履歴・監査ログ・分析ワークロード |
-
-aruaru-db は PostgreSQL wire protocol（pgwire）を実装しているため、
-`sqlx::PgPool` を使って同じドライバで接続できます。open-cosmo の観点からは
-「接続先 URL が違うだけで同じインターフェイス」です。
-
----
+MongoDB handles OLTP. aruaru-db stores version history via pgwire. Only tables routed to Both receive two writes. Writes are not atomic across stores.
+通常の処理には MongoDB、履歴には pgwire 経由で aruaru-db を使います。Both のテーブルのみ両方に書き込みます。片方だけ成功する場合があります。
 
 ## ルーティング戦略
 
@@ -33,10 +22,10 @@ aruaru-db は PostgreSQL wire protocol（pgwire）を実装しているため、
 DualBackend::put(table, key, value)
     │
     ├── table == "sessions" / "api_keys" / "rate_limits"
-    │       → PostgreSQL のみ（OLTP 最優先）
+    │       → MongoDB のみ（OLTP 最優先）
     │
     ├── table == "schemas" / "backup_jobs"
-    │       → PostgreSQL ＋ aruaru-db 両方（耐久性）
+    │       → MongoDB ＋ aruaru-db 両方（耐久性）
     │
     └── table == "schema_history" / "change_records" / "audit_log"
             → aruaru-db のみ（Git-on-SQL で自動バージョン管理）
@@ -46,9 +35,9 @@ DualBackend::put(table, key, value)
 
 | 論理テーブル | ターゲット | 理由 |
 |---|---|---|
-| `sessions` | PostgreSQL | 高頻度 OLTP・Git 管理不要 |
-| `api_keys` | PostgreSQL | セキュリティ系・参照が多い |
-| `rate_limits` | PostgreSQL | 超高頻度・低レイテンシ必須 |
+| `sessions` | MongoDB | 高頻度 OLTP・Git 管理不要 |
+| `api_keys` | MongoDB | セキュリティ系・参照が多い |
+| `rate_limits` | MongoDB | 超高頻度・低レイテンシ必須 |
 | `schemas` | **両方** | 現行スキーマ + バージョン履歴の両方が必要 |
 | `backup_jobs` | **両方** | 耐久性を最大化 |
 | `schema_history` | aruaru-db | 全変更を Git コミット形式で保存 |
@@ -71,7 +60,7 @@ crates/open-runo-db/src/
 ```toml
 # Cargo.toml of the consuming crate
 open-runo-db = { workspace = true, features = ["dual"] }
-# "dual" = "postgres" + "aruaru" (both sqlx::PgPool backends)
+# dual = aruaru + mongodb
 ```
 
 ---
@@ -79,19 +68,8 @@ open-runo-db = { workspace = true, features = ["dual"] }
 ## 起動フロー
 
 ```rust
-// 1. 接続
-let pg     = PostgresBackend::connect(&pg_url).await?;
-let aruaru = AruaruDbBackend::connect(&aruaru_url).await?;
-
-// 2. マイグレーション（両 DB に kv_store テーブルを作成）
-migration::postgres::run(pg.pool()).await?;
-migration::aruaru::run(aruaru.pool()).await?;
-
-// 3. DualBackend を組み立て
-let db = DualBackend::with_default_routing(Arc::new(pg), Arc::new(aruaru));
-
-// 4. AppState に渡す
-let state = AppState { db: Arc::new(db), .. };
+let db = DualBackend::connect(&aruaru_url, &mongo_uri, &database).await?;
+let state = AppState::with_db(Arc::new(db));
 ```
 
 ---

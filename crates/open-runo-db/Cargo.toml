@@ -59,7 +59,7 @@ rustjson      = []
 
 # ── 複合プリセット ─────────────────────────────────────────────────────────────
 # open-aruaru 標準 DUAL DATABASE
-dual       = ["postgres", "aruaru"]
+dual       = ["aruaru", "mongodb"]
 # シングル PostgreSQL のみ
 single-pg  = ["postgres"]
 # シングル MySQL のみ (OpenWordPress / OpenRedmine)
@@ -67,7 +67,7 @@ single-my  = ["mysql"]
 # ローカル開発 / CI
 dev        = ["sqlite"]
 # 本番フルスタック (DUAL + Redis + ClickHouse)
-full       = ["dual", "redis", "clickhouse"]
+full       = ["dual", "postgres", "redis", "clickhouse"]
 # 分散クラスタ (CockroachDB + aruaru-db)
 cluster    = ["cockroach", "aruaru"]
 

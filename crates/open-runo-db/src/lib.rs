@@ -25,7 +25,7 @@
 //!
 //! | feature     | 内容                                          |
 //! |-------------|-----------------------------------------------|
-//! | `dual`      | `postgres` + `aruaru` — 標準 DUAL DATABASE    |
+//! | `dual`      | `mongodb` + `aruaru` — 標準 DUAL DATABASE    |
 //! | `single-pg` | `postgres` のみ                               |
 //! | `single-my` | `mysql` のみ — WordPress / Redmine 向け       |
 //! | `dev`       | `sqlite` のみ — CI・ローカル開発               |
@@ -621,7 +621,7 @@ pub mod aruaru {
             let pool = PgPool::connect(url)
                 .await
                 .map_err(|e| AppError::Internal(format!("aruaru-db connect: {e}")))?;
-            tracing::info!(url, "connected to aruaru-db (pgwire :5433)");
+            tracing::info!("connected to aruaru-db (pgwire :5433)");
             Ok(Self { pool })
         }
         pub fn pool(&self) -> &PgPool {
@@ -963,11 +963,15 @@ pub mod mongo {
             let opts = ClientOptions::parse(url)
                 .await
                 .map_err(|e| AppError::Internal(format!("MongoDB url: {e}")))?;
-            let col = Client::with_options(opts)
+            let database = Client::with_options(opts)
                 .map_err(|e| AppError::Internal(format!("MongoDB client: {e}")))?
-                .database(db_name)
-                .collection::<Document>("kv_store");
-            tracing::info!(url, db = db_name, "connected to MongoDB :27017");
+                .database(db_name);
+            database
+                .run_command(doc! { "ping": 1 })
+                .await
+                .map_err(|e| AppError::Internal(format!("MongoDB ping: {e}")))?;
+            let col = database.collection::<Document>("kv_store");
+            tracing::info!(db = db_name, "connected to MongoDB :27017");
             Ok(Self { collection: col })
         }
         fn doc_id(table: &str, key: &str) -> String {

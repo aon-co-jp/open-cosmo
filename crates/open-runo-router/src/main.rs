@@ -29,7 +29,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // `self_update.rs`モジュールdoc「正直な開示」参照)。
     tokio::spawn(open_runo_router::self_update::check_and_apply_update());
 
-    let state = Arc::new(AppState::new());
+    let state = Arc::new(AppState::from_db_env().await?);
     let app = build_hyper_app(
         Arc::clone(&state),
         config.rate_limit_max_requests,

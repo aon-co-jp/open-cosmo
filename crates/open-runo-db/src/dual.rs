@@ -1,11 +1,11 @@
-//! `DualBackend`: routes writes/reads across PostgreSQL and aruaru-db.
+//! `DualBackend`: routes writes/reads across MongoDB and aruaru-db.
 //!
 //! ## Routing strategy
 //!
 //! | Table category | Primary target | Secondary (shadow-write) |
 //! |----------------|----------------|--------------------------|
-//! | OLTP (config, users, sessions) | PostgreSQL | — |
-//! | Versioned (schemas, history, audit) | aruaru-db | PostgreSQL (replica) |
+//! | OLTP (config, users, sessions) | MongoDB | — |
+//! | Versioned (schemas, history, audit) | aruaru-db | MongoDB (replica) |
 //! | Analytics | aruaru-db | — |
 //!
 //! [`DatabaseTarget`] controls where each `put`/`get` is directed.
@@ -34,12 +34,12 @@ use std::sync::Arc;
 /// Which database should handle a given logical table.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum DatabaseTarget {
-    /// Route to PostgreSQL only (OLTP hot-path).
+    /// Route to MongoDB only (OLTP hot-path).
     #[default]
-    Postgres,
+    Postgres, // Legacy name for the primary slot (MongoDB in dual mode).
     /// Route to aruaru-db only (versioned / analytics).
     Aruaru,
-    /// Write to both; read from PostgreSQL (consistency guarantee).
+    /// Write to both; read from MongoDB (consistency guarantee).
     Both,
 }
 
@@ -69,7 +69,7 @@ impl RoutingTable {
     }
 }
 
-/// Default open-runo routing: OLTP tables → Postgres, versioned tables → aruaru-db.
+/// Default open-runo routing: OLTP tables → MongoDB, versioned tables → aruaru-db.
 pub fn default_routing() -> RoutingTable {
     RoutingTable::new(DatabaseTarget::Postgres)
         // Schema registry and change history go to aruaru-db for Git-on-SQL
@@ -84,13 +84,13 @@ pub fn default_routing() -> RoutingTable {
         // AI learned model in both: the framework's intelligence survives
         // the loss of either database
         .route("ai_model", DatabaseTarget::Both)
-        // OLTP tables stay in PostgreSQL
+        // OLTP tables stay in MongoDB
         .route("sessions", DatabaseTarget::Postgres)
         .route("api_keys", DatabaseTarget::Postgres)
         .route("rate_limits", DatabaseTarget::Postgres)
 }
 
-/// Routes database operations to PostgreSQL, aruaru-db, or both.
+/// Routes database operations to MongoDB, aruaru-db, or both.
 #[derive(Debug, Clone)]
 pub struct DualBackend {
     postgres: Arc<dyn DbBackend>,
@@ -99,6 +99,15 @@ pub struct DualBackend {
 }
 
 impl DualBackend {
+    /// Connect both stores before accepting requests.
+    #[cfg(feature = "dual")]
+    pub async fn connect(aruaru_url: &str, mongo_url: &str, database: &str) -> Result<Self> {
+        let mongo = crate::mongo::MongoBackend::connect(mongo_url, database).await?;
+        let aruaru = crate::aruaru::AruaruDbBackend::connect(aruaru_url).await?;
+        crate::migration::aruaru::run(aruaru.pool()).await?;
+        Ok(Self::with_default_routing(Arc::new(mongo), Arc::new(aruaru)))
+    }
+
     pub fn new(
         postgres: Arc<dyn DbBackend>,
         aruaru: Arc<dyn DbBackend>,
@@ -145,13 +154,15 @@ impl DualBackend {
     ///    from the side that has it;
     /// 2. parseable beats corrupt — if only one side is valid JSON, it wins
     ///    and overwrites the corrupt side;
-    /// 3. both valid but different — the primary (PostgreSQL) is treated as
+    /// 3. both valid but different — the primary (MongoDB) is treated as
     ///    the source of truth and overwrites the replica.
     ///
     /// Every action is returned as a [`Discrepancy`] so the caller can
     /// report it (audit log / operators).
     async fn reconcile(&self) -> Result<Vec<Discrepancy>> {
         let mut found = Vec::new();
+        let mongo = self.postgres.backend_name() == "mongodb";
+        let primary = if mongo { "mongodb" } else { "postgres" };
         if self.is_single() {
             return Ok(found); // one physical store: nothing to compare
         }
@@ -192,7 +203,7 @@ impl DualBackend {
                             table: table.clone(),
                             key: key.clone(),
                             kind: "missing_in_aruaru".into(),
-                            healed_from: "postgres".into(),
+                            healed_from: primary.into(),
                         });
                     },
                     (None, Some(v)) => {
@@ -200,7 +211,7 @@ impl DualBackend {
                         found.push(Discrepancy {
                             table: table.clone(),
                             key: key.clone(),
-                            kind: "missing_in_postgres".into(),
+                            kind: format!("missing_in_{primary}"),
                             healed_from: "aruaru-db".into(),
                         });
                     },
@@ -209,11 +220,11 @@ impl DualBackend {
                         let y_ok = serde_json::from_str::<serde_json::Value>(y).is_ok();
                         // parseable beats corrupt; tie → primary wins.
                         let (winner, kind, from) = if x_ok || !y_ok {
-                            (x, "mismatch", "postgres")
+                            (x, "mismatch", primary)
                         } else {
-                            (y, "corrupt_in_postgres", "aruaru-db")
+                            (y, if mongo { "corrupt_in_mongodb" } else { "corrupt_in_postgres" }, "aruaru-db")
                         };
-                        if from == "postgres" {
+                        if from == primary {
                             self.aruaru.put(&table, key, winner).await?;
                         } else {
                             self.postgres.put(&table, key, winner).await?;
@@ -246,6 +257,8 @@ impl DbBackend for DualBackend {
     fn backend_name(&self) -> &'static str {
         if self.is_single() {
             "dual(single)"
+        } else if self.postgres.backend_name() == "mongodb" {
+            "dual(mongodb+aruaru-db)"
         } else {
             "dual(postgres+aruaru-db)"
         }
@@ -265,8 +278,8 @@ impl DbBackend for DualBackend {
     }
 
     async fn get(&self, table: &str, key: &str) -> Result<Option<String>> {
-        // For `Both` targets, read from the primary (PostgreSQL) first;
-        // fall back to aruaru-db if PostgreSQL returns None.
+        // For `Both` targets, read from the primary (MongoDB) first;
+        // fall back to aruaru-db if MongoDB returns None.
         let (primary, secondary) = self.resolve(table);
         match primary.get(table, key).await? {
             Some(v) => Ok(Some(v)),
@@ -305,6 +318,13 @@ impl DbBackend for DualBackend {
 mod tests {
     use super::*;
     use crate::InMemoryBackend;
+
+    #[cfg(feature = "dual")]
+    #[tokio::test]
+    async fn invalid_mongo_uri_prevents_dual_startup() {
+        let result = DualBackend::connect("invalid", "invalid", "test").await;
+        assert!(result.unwrap_err().to_string().contains("MongoDB"));
+    }
 
     fn dual() -> DualBackend {
         DualBackend::with_default_routing(

@@ -30,7 +30,7 @@ Go 编写的 WunderGraph Cosmo 仅在付费方案（Launch / Scale / Enterprise�
 
 - 🧠 自主学习 AI（零外部 LLM 付费契约）—— HTML 页面缓存自动判定、渲染成本学习、自适应 TTL
 - 🔑 KeyGuardian —— API 密钥全自动运维（与 SCIM 联动的自动签发/失效、异常使用自动隔离）
-- 🗄️ DUAL DATABASE —— PostgreSQL + aruaru-db 双写、一致性自动校验与自动修复
+- 🗄️ DUAL DATABASE —— MongoDB + aruaru-db 双写、一致性自动校验与自动修复
 - 📦 一键搬家/一键恢复 —— 全部数据 + AI 学习状态导出为单个可移植 JSON
 - 🔀 引擎转换与分布式整合 —— MySQL→PostgreSQL→CockroachDB 一键转换
 - ⚡ VersionlessAPI —— 不再新增 `/v1 /v2`，用兼容性规则引擎代替
@@ -65,3 +65,9 @@ cargo run -p open-runo-gateway  # 启动 GraphQL 服务（无需 REST API）
 ## License
 
 Apache-2.0 OR MIT(任选其一)。欢迎贡献,参见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## DUAL DB · aruaru-db + MongoDB
+
+切换前请备份并核对现有数据。
+
+`--features dual · DUAL_ARUARU_URL · DUAL_MONGODB_URI · DUAL_MONGODB_DATABASE`

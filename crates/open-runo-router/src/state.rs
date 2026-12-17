@@ -85,6 +85,25 @@ pub struct AppState {
 }
 
 impl AppState {
+    /// Keep unconfigured instances in their existing mode.
+    pub async fn from_db_env() -> std::result::Result<Self, Box<dyn std::error::Error>> {
+        let keys = ["DUAL_ARUARU_URL", "DUAL_MONGODB_URI", "DUAL_MONGODB_DATABASE"];
+        if keys.iter().all(|key| std::env::var_os(key).is_none()) {
+            return Ok(Self::new());
+        }
+        #[cfg(not(feature = "dual"))]
+        return Err("dual database settings require --features dual".into());
+        #[cfg(feature = "dual")]
+        {
+            let [aruaru, mongo, database] = keys.map(|key| std::env::var(key).unwrap_or_default());
+            if [&aruaru, &mongo, &database].iter().any(|s| s.trim().is_empty()) {
+                return Err("all three DUAL database settings are required".into());
+            }
+            let db = open_runo_db::dual::DualBackend::connect(&aruaru, &mongo, &database).await?;
+            Ok(Self::with_db(Arc::new(db)))
+        }
+    }
+
     /// Build with all in-memory defaults (suitable for tests and local dev).
     pub fn new() -> Self {
         Self {

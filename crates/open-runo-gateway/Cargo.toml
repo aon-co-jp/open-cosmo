@@ -46,3 +46,6 @@ reqwest = { workspace = true }
 [dev-dependencies]
 poem = { workspace = true, features = ["test"] }
 reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls"] }
+
+[features]
+dual = ["open-runo-router/dual"]

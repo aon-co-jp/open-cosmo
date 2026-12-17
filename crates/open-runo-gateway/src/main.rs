@@ -33,7 +33,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "starting open-runo-gateway (GraphQL + SCIM/MCP + admin UI)"
     );
 
-    let state = Arc::new(AppState::new());
+    let state = Arc::new(AppState::from_db_env().await?);
     let request_metrics = Arc::clone(&state.request_metrics);
     // 管理用 gRPC(`open_runo.admin.Admin`)。通信路は2つ: 素のgRPC(HTTP/2、
     // `OPEN_RUNO_GRPC_BIND_ADDR`で別ポート)と、ブラウザ(管理画面WASM)向けのgRPC-web

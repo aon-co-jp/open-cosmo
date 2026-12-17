@@ -99,6 +99,7 @@ rcgen = { version = "0.14", optional = true }
 redis = { version = "1.8", features = ["tokio-comp", "connection-manager"], optional = true }
 
 [features]
+dual = ["open-runo-db/dual"]
 tls = ["dep:rustls", "dep:tokio-rustls", "dep:rustls-pemfile"]
 acme = ["tls", "dep:ring", "dep:rcgen"]
 edfs = ["dep:redis"]

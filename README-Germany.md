@@ -34,7 +34,7 @@ purem Rust, kostenlos und als OSS** implementiert.
 
 - 🧠 Selbstlernende KI (keine externen LLM-Kosten) — adaptiver HTML-Cache, dynamisches TTL
 - 🔑 KeyGuardian — vollautomatische API-Key-Verwaltung (Ausgabe/Widerruf via SCIM)
-- 🗄️ DUAL DATABASE — PostgreSQL + aruaru-db gespiegelt, automatische Konsistenzprüfung/-reparatur
+- 🗄️ DUAL DATABASE — MongoDB + aruaru-db gespiegelt, automatische Konsistenzprüfung/-reparatur
 - 📦 Einfacher Umzug/Wiederherstellung — alle Daten + KI-Lernstand in einer portablen JSON-Datei
 - 🔀 Engine-Konvertierung & verteilte Integration — MySQL→PostgreSQL→CockroachDB per Befehl
 - ⚡ VersionlessAPI — kein `/v1 /v2` mehr dank Kompatibilitäts-Regelengine
@@ -70,3 +70,9 @@ Wertpapierdaten in 3D-Onlinespielen zu verhindern. Details siehe
 ## Lizenz
 
 Apache-2.0 OR MIT (nach Wahl). Für Beiträge siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## DUAL DB · aruaru-db + MongoDB
+
+Sichern und prüfen Sie die Daten vor der Umstellung.
+
+`--features dual · DUAL_ARUARU_URL · DUAL_MONGODB_URI · DUAL_MONGODB_DATABASE`

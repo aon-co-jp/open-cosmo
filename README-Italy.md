@@ -33,7 +33,7 @@ Le funzionalità che WunderGraph Cosmo (Go) offre solo nei piani a pagamento
 
 - 🧠 IA auto-apprendente (zero costi LLM esterni) — cache HTML adattiva, TTL dinamico
 - 🔑 KeyGuardian — gestione totalmente automatica delle chiavi API (emissione/revoca via SCIM)
-- 🗄️ DUAL DATABASE — PostgreSQL + aruaru-db in mirroring, verifica e riparazione automatica
+- 🗄️ DUAL DATABASE — MongoDB + aruaru-db in mirroring, verifica e riparazione automatica
 - 📦 Migrazione e ripristino semplici — tutti i dati + stato IA in un unico JSON portabile
 - 🔀 Conversione motori e integrazione distribuita — MySQL→PostgreSQL→CockroachDB con un comando
 - ⚡ VersionlessAPI — evita `/v1 /v2` grazie a un motore di regole di compatibilità
@@ -68,3 +68,9 @@ azionari nei giochi online 3D. Dettagli in `README.md`/`CLAUDE.md` di
 ## Licenza
 
 Apache-2.0 OR MIT (a scelta). Per contribuire vedi [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## DUAL DB · aruaru-db + MongoDB
+
+Prima del passaggio, salva e verifica i dati.
+
+`--features dual · DUAL_ARUARU_URL · DUAL_MONGODB_URI · DUAL_MONGODB_DATABASE`
