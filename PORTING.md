@@ -1341,3 +1341,17 @@ Keep APQ registration separate from the trusted list. Verify generated clients a
 APQ 登録と許可リストを分離し、実際に配備するルーターで生成クライアントを検証します。
 
 [Reaxt](https://github.com/aon-co-jp/Reaxt/blob/main/HYBRID.md) · [Rnpm](https://github.com/aon-co-jp/Rnpm)
+
+## Open choice / 未決の選択肢
+
+Trusted GraphQL operations allow precise field selection. Generated ConnectRPC clients simplify typed calls but add code generation.
+
+許可済み GraphQL 操作は取得項目を絞れます。生成した ConnectRPC は型付き呼び出しが容易ですが生成工程が増えます。
+
+**Trial proposal / 試行案**
+
+Keep one graph. Generate clients where integration tests show equivalent authorization, errors and payloads.
+
+単一グラフを維持し、認可、エラー、応答内容の同等性を連携試験で確認できる用途でクライアント生成を検討します。
+
+Record the baseline, identical input, observed difference and reversal condition. / 基準構成、共通入力、実測差、元に戻す条件を記録します。

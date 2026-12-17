@@ -1228,3 +1228,9 @@ Situação: um gateway de GraphQL Federation (código aberto totalmente gratuito
 Map a saved GraphQL operation to a typed ConnectRPC client. Compare allowed and unknown operation identifiers under a trusted-only configuration.
 
 [Reaxt](https://github.com/aon-co-jp/Reaxt/blob/main/HYBRID.md) · [Rnpm](https://github.com/aon-co-jp/Rnpm)
+
+## Open choice
+
+Trusted GraphQL operations allow precise field selection. Generated ConnectRPC clients simplify typed calls but add code generation.
+
+**Trial proposal** — Keep one graph. Generate clients where integration tests show equivalent authorization, errors and payloads.
