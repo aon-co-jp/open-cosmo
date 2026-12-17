@@ -755,3 +755,13 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ## 2026-12-04 CI の整形チェックを修正 / Fixed the CI format check
 **日本語**: CI(`quality-gate`)は `cargo fmt --check` で失敗し続けていた。該当クレートだけを整形した(動作の変更なし)。実測(Windows、CI と同じ Rust 1.100): clippy(`-D warnings`)と `cargo test --workspace` が成功。
 **English**: The CI (`quality-gate`) had been failing at `cargo fmt --check`. Only the affected crates were reformatted (no behaviour change). Verified on Windows with the CI's Rust 1.100: clippy (`-D warnings`) and `cargo test --workspace` pass.
+
+## open-cosmo — design review / 設計審査
+
+Keep APQ registration separate from the trusted list. Verify generated clients against the deployed router.
+
+APQ 登録と許可リストを分離し、実際に配備するルーターで生成クライアントを検証します。
+
+Use one versionless Cosmo graph with trusted operations or generated ConnectRPC. No REST. Before subgraph or Protobuf deployment, run `wgc subgraph check` in CI. Deprecate fields and verify zero usage before removal.
+
+通信には Cosmo の単一グラフと許可済み操作または生成した ConnectRPC を使い、REST と版別経路は設けません。サブグラフや Protobuf の配備前に CI で `wgc subgraph check` を実行します。項目は非推奨化し、利用ゼロを確認してから削除します。

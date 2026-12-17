@@ -1222,3 +1222,9 @@ Situação: um gateway de GraphQL Federation (código aberto totalmente gratuito
 ## 2026-12-10 jsonschema 0.65
 - 日本語: jsonschema を 0.65 に更新。WSL で `cargo check --workspace` 成功。本番の入れ替えなし。
 - English: jsonschema updated to 0.65; `cargo check --workspace` passes in WSL. No production swap.
+
+## 設計案
+
+保存済み GraphQL 操作を型付き ConnectRPC クライアントに対応付けます。許可済み操作に限定した設定で既知と未知の識別子を比較します。
+
+[Reaxt](https://github.com/aon-co-jp/Reaxt/blob/main/HYBRID.md) · [Rnpm](https://github.com/aon-co-jp/Rnpm)
