@@ -1,3 +1,3 @@
 source: aon-co-jp/open-cosmo
-commit: ce315787313beadd17fb0c4e92e76834d6164cff
-updated: 2026-12-17T12:15:29Z
+commit: 68b7835e5cdfa391d5c3f708a5672eb59c9241f8
+updated: 2026-12-17T12:21:05Z

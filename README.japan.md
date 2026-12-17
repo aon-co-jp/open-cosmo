@@ -1228,3 +1228,9 @@ Situação: um gateway de GraphQL Federation (código aberto totalmente gratuito
 保存済み GraphQL 操作を型付き ConnectRPC クライアントに対応付けます。許可済み操作に限定した設定で既知と未知の識別子を比較します。
 
 [Reaxt](https://github.com/aon-co-jp/Reaxt/blob/main/HYBRID.md) · [Rnpm](https://github.com/aon-co-jp/Rnpm)
+
+## 未決の選択肢
+
+許可済み GraphQL 操作は取得項目を絞れます。生成した ConnectRPC は型付き呼び出しが容易ですが生成工程が増えます。
+
+**試行案** — 単一グラフを維持し、認可、エラー、応答内容の同等性を連携試験で確認できる用途でクライアント生成を検討します。

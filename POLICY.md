@@ -765,3 +765,11 @@ APQ 登録と許可リストを分離し、実際に配備するルーターで�
 Use one versionless Cosmo graph with trusted operations or generated ConnectRPC. No REST. Before subgraph or Protobuf deployment, run `wgc subgraph check` in CI. Deprecate fields and verify zero usage before removal.
 
 通信には Cosmo の単一グラフと許可済み操作または生成した ConnectRPC を使い、REST と版別経路は設けません。サブグラフや Protobuf の配備前に CI で `wgc subgraph check` を実行します。項目は非推奨化し、利用ゼロを確認してから削除します。
+
+## Open choice / 未決の選択肢
+
+Trusted GraphQL operations allow precise field selection. Generated ConnectRPC clients simplify typed calls but add code generation.
+
+許可済み GraphQL 操作は取得項目を絞れます。生成した ConnectRPC は型付き呼び出しが容易ですが生成工程が増えます。
+
+Keep the current default until the trial in PORTING.md records benefits, costs and a rollback path. / PORTING.md の試行で利点、費用、戻し方を記録するまでは現行の既定値を維持します。
