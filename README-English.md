@@ -68,7 +68,7 @@ are implemented here in pure Rust — **entirely free, as OSS**.
   learning, adaptive TTL, stale-while-revalidate pre-generation (users never see a MISS)
 - 🔑 **KeyGuardian** — fully automated API key lifecycle: SCIM-linked auto issuance
   and revocation, automatic quarantine and recovery for anomalous key usage
-- 🗄️ **DUAL DATABASE** — mirrored PostgreSQL + aruaru-db writes, with automatic
+- 🗄️ **DUAL DATABASE** — mirrored MongoDB + aruaru-db writes, with automatic
   consistency verification and self-healing
 - 📦 **One-step move / one-step restore** — export all data + AI learning state
   to a single portable JSON, auto-backed up to two locations (local + a Google
@@ -225,3 +225,17 @@ Federation Gateway / backend within that architecture (see
 ## License
 
 Apache-2.0 OR MIT (your choice). See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
+
+## DUAL DB · aruaru-db + MongoDB
+
+Back up and verify existing data before switching.
+
+`--features dual · DUAL_ARUARU_URL · DUAL_MONGODB_URI · DUAL_MONGODB_DATABASE`
+
+Set all three variables. MongoDB stores sessions and other operational data. aruaru-db stores history. For shared tables such as schemas, one write may succeed while the other fails. Existing data is not migrated automatically.
+
+## VPS · aruaru-db
+
+VPS の通常運用では aruaru-db だけを使います。MongoDB は接続確認用に設定済みで、通常は停止しています。二重書き込みは無効です。
+
+The VPS uses aruaru-db alone. MongoDB is configured for connection tests and stays stopped during normal operation. Dual writes are disabled.

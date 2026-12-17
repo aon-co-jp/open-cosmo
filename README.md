@@ -66,7 +66,7 @@ tokio/hyper で自前実装しています。
        │               │               │                │
        └───────GraphQL (POST /graphql)      ───────────┘
                            │
-                 ┌───────────────────┐        PostgreSQL :5432
+                 ┌───────────────────┐        MongoDB :27017
                  │   open-cosmo   │──DUAL──┤
                  │  (このリポジトリ)  │        aruaru-db  :5433
                  └───────────────────┘        Redis / ClickHouse
@@ -95,7 +95,7 @@ tokio/hyper で自前実装しています。
   コスト学習、適応 TTL、先回り再生成（ユーザーが MISS を見ない）
 - 🔑 **KeyGuardian** — API キーの完全自動運用: SCIM 連動の自動発行/失効、
   利用パターン学習による盗難鍵の自動隔離→自動復帰
-- 🗄️ **DUAL DATABASE** — PostgreSQL + aruaru-db の二重化、整合性の
+- 🗄️ **DUAL DATABASE** — MongoDB + aruaru-db の二重化、整合性の
   自動検証・自動修復（欠損/破損を検知し正しい側で上書き）
 - 📦 **簡単お引越し・簡単復活** — 全 DATA + AI 学習を単一ポータブル JSON へ、
   二か所（ローカル + Google Drive 同期フォルダ）に自動バックアップ、
@@ -1236,3 +1236,17 @@ Map a saved GraphQL operation to a typed ConnectRPC client. Compare allowed and 
 Trusted GraphQL operations allow precise field selection. Generated ConnectRPC clients simplify typed calls but add code generation.
 
 **Trial proposal** — Keep one graph. Generate clients where integration tests show equivalent authorization, errors and payloads.
+
+## DUAL DB · aruaru-db + MongoDB
+
+Back up and verify existing data before switching.
+
+`--features dual · DUAL_ARUARU_URL · DUAL_MONGODB_URI · DUAL_MONGODB_DATABASE`
+
+Set all three variables. MongoDB stores sessions and other operational data. aruaru-db stores history. For shared tables such as schemas, one write may succeed while the other fails. Existing data is not migrated automatically.
+
+## VPS · aruaru-db
+
+VPS の通常運用では aruaru-db だけを使います。MongoDB は接続確認用に設定済みで、通常は停止しています。二重書き込みは無効です。
+
+The VPS uses aruaru-db alone. MongoDB is configured for connection tests and stays stopped during normal operation. Dual writes are disabled.

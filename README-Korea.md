@@ -30,7 +30,7 @@
 
 - 🧠 자체 학습 AI(외부 LLM 비용 없음) — HTML 캐시 자동 판정, 렌더링 비용 학습, 적응형 TTL
 - 🔑 KeyGuardian — API 키 완전 자동 운영(SCIM 연동 자동 발급/해지, 이상 사용 자동 격리)
-- 🗄️ DUAL DATABASE — PostgreSQL + aruaru-db 이중화, 정합성 자동 검증/복구
+- 🗄️ DUAL DATABASE — MongoDB + aruaru-db 이중화, 정합성 자동 검증/복구
 - 📦 간편 이전/복구 — 전체 데이터 + AI 학습 상태를 단일 이식 가능 JSON으로
 - 🔀 엔진 변환·분산 통합 — MySQL→PostgreSQL→CockroachDB 원클릭 변환
 - ⚡ VersionlessAPI — `/v1 /v2` 없이 호환성 규칙 엔진으로 대응
@@ -66,3 +66,9 @@ Gateway/백엔드로 관여할 수 있다(자세한 내용은
 ## License
 
 Apache-2.0 OR MIT(원하는 쪽 선택). 기여는 [CONTRIBUTING.md](CONTRIBUTING.md) 참고.
+
+## DUAL DB · aruaru-db + MongoDB
+
+전환 전에 기존 데이터를 백업하고 검증하세요.
+
+`--features dual · DUAL_ARUARU_URL · DUAL_MONGODB_URI · DUAL_MONGODB_DATABASE`

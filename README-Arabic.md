@@ -32,7 +32,7 @@ WunderGraph Cosmo (المكتوب بلغة Go) فقط في خططه المدفو
 
 - 🧠 ذكاء اصطناعي ذاتي التعلّم (بدون تكاليف نماذج لغوية خارجية) — تخزين مؤقت تكيّفي لصفحات HTML
 - 🔑 KeyGuardian — إدارة كاملة وآلية لمفاتيح API (إصدار/إلغاء عبر SCIM)
-- 🗄️ DUAL DATABASE — مزامنة PostgreSQL مع aruaru-db، تحقق وإصلاح تلقائيان
+- 🗄️ DUAL DATABASE — مزامنة MongoDB مع aruaru-db، تحقق وإصلاح تلقائيان
 - 📦 نقل واستعادة سهلان — كل البيانات وحالة الذكاء الاصطناعي في ملف JSON واحد قابل للنقل
 - 🔀 تحويل المحركات والتكامل الموزّع — تحويل MySQL→PostgreSQL→CockroachDB بأمر واحد
 - ⚡ VersionlessAPI — تجنب إنشاء `/v1 /v2` عبر محرك قواعد توافق
@@ -67,3 +67,9 @@ cargo run -p open-runo-gateway  # تشغيل خادم GraphQL (دون الحاج
 ## الترخيص
 
 Apache-2.0 OR MIT (اختر ما يناسبك). للمساهمة راجع [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## DUAL DB · aruaru-db + MongoDB
+
+انسخ البيانات احتياطيًا وتحقق منها قبل التبديل.
+
+`--features dual · DUAL_ARUARU_URL · DUAL_MONGODB_URI · DUAL_MONGODB_DATABASE`
