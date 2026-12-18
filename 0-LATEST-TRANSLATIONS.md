@@ -21,7 +21,7 @@ Japanese and English are always the newest. Other languages are not translated e
 ## POLICY.md
 
 - 日本語 / ja: 2026-12-04 (latest)
-- English / en: 2026-11-21 (older than 2026-12-04)
+- English / en: 2026-12-04
 - 简体中文 / zh-Hans: 2026-11-21 (older than 2026-12-04)
 - 繁體中文 / zh-Hant: 2026-11-21 (older than 2026-12-04)
 - 한국어 / ko: 2026-11-21 (older than 2026-12-04)
@@ -36,7 +36,7 @@ Japanese and English are always the newest. Other languages are not translated e
 ## PORTING.md
 
 - 日本語 / ja: 2026-12-10 (latest)
-- English / en: 2026-11-25 (older than 2026-12-10)
+- English / en: 2026-12-10
 - 简体中文 / zh-Hans: 2026-11-21 (older than 2026-12-10)
 - 繁體中文 / zh-Hant: 2026-11-21 (older than 2026-12-10)
 - 한국어 / ko: 2026-11-21 (older than 2026-12-10)
